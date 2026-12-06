@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenX: stake AGENX, earn USDT</title>
+  <meta name="description" content="Stake AGENX and earn half of the trading tax in USDT. No lock-up and no fee: unstake whenever you like.">
+  <link rel="canonical" href="https://agenx.app/stake">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="agent.json" title="Contract interface for AI agents">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="AgenX: stake AGENX, earn USDT">
+  <meta property="og:description" content="Stake AGENX and earn half of the trading tax in USDT. No lock-up and no fee: unstake whenever you like.">
+  <meta property="og:site_name" content="AgenX">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://agenx.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agenxbnb">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to your stake</a>
+
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="AgenX home"><svg viewBox="-12 0 1100 256" aria-hidden="true" focusable="false"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 228 L72 28 H144 L216 228 H180 L164.16 184 H51.84 L36 228 Z M95 64 H121 L151.2 148 H64.8 Z"/>
+<path transform="translate(244 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V192 H140 V154 H100 V118 H176 V228 H0 Z"/>
+<path transform="translate(448 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V110 H150 V146 H36 V192 H176 V228 H0 Z"/>
+<path transform="translate(652 0)" fill-rule="evenodd" d="M0 28 H36 L140 176 V28 H176 V228 H140 L36 80 V228 H0 Z"/>
+<g transform="translate(856 18) scale(0.859375)">
+<path d="M130.12 140.02 L191.64 239.72 L239.72 191.64 L140.02 130.12 Z"/>
+<path d="M115.98 130.12 L16.28 191.64 L64.36 239.72 L125.88 140.02 Z"/>
+<path d="M125.88 115.98 L64.36 16.28 L16.28 64.36 L115.98 125.88 Z"/>
+<path d="M140.02 125.88 L239.72 64.36 L191.64 16.28 L130.12 115.98 Z"/></svg></a>
+    <nav class="nav" aria-label="Sections">
+      <a data-nav href="index.html">Mint</a>
+      <a data-nav href="arena.html">Arena</a>
+      <a data-nav href="stake.html" aria-current="page">Stake</a>
+      <a data-nav href="airdrop.html">Airdrop</a>
+    </nav>
+    <div class="top-right">
+      <div class="social">
+        <a class="icon-btn" href="https://x.com/agenxbnb" target="_blank" rel="me noopener" aria-label="AgenX on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="icon-btn" data-telegram href="https://t.me/" target="_blank" rel="me noopener" aria-label="AgenX on Telegram" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg></a>
+      </div>
+      <span class="network" id="network" hidden></span>
+      <button class="btn btn-quiet" id="connect" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Stake AGENX, earn USDT</h1>
+      <p class="lede">Half of the 3% tax on every AGENX trade is paid to stakers in USDT. There is no lock-up and no fee: you can unstake whenever you like.</p>
+    </div>
+
+    <section class="panel" id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title">Your stake</h2>
+      <p class="phase" id="phase" role="status">Loading staking…</p>
+
+      <dl class="facts" id="facts" hidden>
+        <div><dt>Staked by everyone</dt><dd id="f-total">–</dd></div>
+        <div><dt>Being paid out</dt><dd id="f-stream">–</dd></div>
+        <div><dt>Per 1,000 AGENX a day</dt><dd id="f-rate">–</dd></div>
+      </dl>
+
+      <div class="you" id="you" hidden>
+        <dl class="facts facts-you">
+          <div><dt>You have staked</dt><dd id="y-staked">–</dd></div>
+          <div><dt>In your wallet</dt><dd id="y-wallet">–</dd></div>
+          <div><dt>Earned so far</dt><dd id="y-earned">–</dd></div>
+        </dl>
+      </div>
+
+      <form class="order" id="order" hidden novalidate>
+        <div class="seg-control" role="radiogroup" aria-label="What to do">
+          <label><input type="radio" name="mode" value="stake" checked><span>Stake</span></label>
+          <label><input type="radio" name="mode" value="unstake"><span>Unstake</span></label>
+        </div>
+        <label for="amount" id="amount-label">AGENX to stake</label>
+        <div class="amount">
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0">
+          <button type="button" class="btn btn-quiet" id="max">Max</button>
+        </div>
+      </form>
+
+      <button class="btn btn-primary" id="action" type="button" hidden>Connect wallet</button>
+      <div class="more-actions" id="more" hidden>
+        <button class="btn btn-quiet" id="claim" type="button">Claim USDT</button>
+        <button class="btn btn-quiet" id="exit" type="button">Unstake all and claim</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">Where the USDT comes from</h2>
+      <p>Every buy and sell of AGENX on PancakeSwap pays a 3% tax in AGENX. The fee router sells that AGENX for USDT in small batches and splits it in two.</p>
+      <div class="bar" aria-hidden="true">
+        <span class="seg seg-lp" style="flex:50"></span><span class="seg seg-dev" style="flex:50"></span>
+      </div>
+      <table class="ledger">
+        <tbody>
+          <tr><th scope="row"><i class="key seg-lp"></i>Stakers</th><td class="num">50%</td><td>Sent to the staking contract and shared between stakers in proportion to what each has staked.</td></tr>
+          <tr><th scope="row"><i class="key seg-dev"></i>Developer</th><td class="num">50%</td><td>Paid to the team wallet.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" id="pending-note" hidden></p>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">What to know before staking</h2>
+      <ul>
+        <li><strong>Rewards arrive over 7 days.</strong> USDT that reaches the contract is released evenly over the following week, so staking just before a payout and leaving just after earns almost nothing.</li>
+        <li><strong>No lock-up, no fee.</strong> Unstake any amount at any time. Moving AGENX in and out of staking is not taxed.</li>
+        <li><strong>Rewards follow trading volume.</strong> With no trading there is no tax and nothing to pay out. The daily figure above is today's rate, not a promise.</li>
+        <li><strong>Nobody controls the contract.</strong> It has no owner and no admin functions. The only way tokens leave is back to the wallet that staked them.</li>
+        <li><strong>Price risk.</strong> AGENX can lose value while it is staked. Only stake what you can afford to lose.</li>
+      </ul>
+      <dl class="contracts" id="contracts"></dl>
+    </section>
+
+    <section class="agents" aria-labelledby="agents-title">
+      <h2 id="agents-title">For AI agents</h2>
+      <p>Staking is one approval and one call. Hand your agent this instruction:</p>
+      <pre class="prompt" id="prompt" tabindex="0"></pre>
+      <div class="agents-actions">
+        <button class="btn btn-quiet" id="copy" type="button">Copy instruction</button>
+        <a href="llms.txt">llms.txt</a>
+        <a href="agent.json">agent.json</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-social">
+        <span>Official channels</span>
+        <a class="pill" href="https://x.com/agenxbnb" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@agenxbnb</a>
+        <a class="pill" data-telegram href="https://t.me/" target="_blank" rel="me noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg>Telegram</a>
+      </div>
+      <p><strong>Risk warning.</strong> AGENX is a volatile token, not an investment product, and you can lose money. Rewards depend on trading volume and are not guaranteed.</p>
+      <nav class="foot-links" aria-label="Elsewhere"><a href="binance-ai-agent-id.html">Agent ID guide</a><a href="prompts.html">Prompts</a><a href="binance-ai-agent-id-zh.html" hreflang="zh-Hans" lang="zh-Hans">中文指南</a><a href="prompts-zh.html" hreflang="zh-Hans" lang="zh-Hans">提示词</a><a href="llms.txt">llms.txt</a><a href="agent.json">agent.json</a></nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="motion.js"></script>
+  <script src="stake.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+remappings = ["@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"]
+# Pinned to a compiler already installed locally; offline stops forge fetching anything.
+solc = "0.8.26"
+offline = true
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200

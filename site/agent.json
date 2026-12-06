@@ -1,0 +1,165 @@
+{
+  "name": "AgenX",
+  "symbol": "AGENX",
+  "status": "live",
+  "chain": {
+    "name": "BNB Smart Chain",
+    "chainId": 56
+  },
+  "requires": {
+    "agentId": "The caller must hold a SPACE ID Agent ID. Check handleOf(address) on the registry; an empty string means none.",
+    "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "paymentToken": {
+      "symbol": "USDT",
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "decimals": 18
+    }
+  },
+  "contracts": {
+    "fairMint": {
+      "address": "0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84",
+      "read": [
+        "sold() returns (uint256)",
+        "currentPrice() returns (uint256)",
+        "cost(uint256 fromSold, uint256 shares) returns (uint256)",
+        "sharesOf(address) returns (uint256)",
+        "startTime() returns (uint256)",
+        "deadline() returns (uint256)",
+        "finalized() returns (bool)"
+      ],
+      "write": [
+        "mint(uint256 shares, uint256 maxCost)",
+        "finalize()"
+      ],
+      "limits": {
+        "totalShares": 10000000,
+        "maxSharesPerAgent": 1000,
+        "tokensPerShare": 5000
+      }
+    },
+    "freeMint": {
+      "address": "0x811548485ff30E34579B9a31997CcccbCB98C3d3",
+      "what": "50,000 AGENX free (ten paid shares' worth) for each of the first 500 Agent ID wallets, while the mint is open. No USDT and no approval.",
+      "read": [
+        "minted() returns (uint256)",
+        "remaining() returns (uint256)",
+        "hasMinted(address) returns (bool)",
+        "startTime() returns (uint256)",
+        "deadline() returns (uint256)"
+      ],
+      "write": [
+        "mint()",
+        "burnUnclaimed()"
+      ],
+      "limits": {
+        "maxAgents": 500,
+        "tokensPerAgent": 50000,
+        "perWallet": 1
+      }
+    },
+    "token": {
+      "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
+      "decimals": 18,
+      "tradingTaxBps": 300,
+      "maxTaxBps": 300
+    },
+    "arena": {
+      "address": "0xbFF6c40a1408Fc5c34e5D8c7524CA76d9054D1Ea",
+      "read": [
+        "roundCount() returns (uint256)",
+        "rounds(uint256 roundId) returns (uint64 start, uint64 end, uint8 state, uint32 entrants, uint256 entryFee, uint256 seed, uint256 fees, uint256 referralTotal, address winner, uint256 agentPrize, uint256 backerPrize, bool agentPrizeClaimed, bytes32 evidence)",
+        "entered(uint256 roundId, address agent) returns (bool)",
+        "backedOn(uint256 roundId, address agent) returns (uint256)",
+        "stakeOf(uint256 roundId, address agent, address backer) returns (uint256)",
+        "referralPending(uint256 roundId, address referrer) returns (uint256)",
+        "referrerOf(address agent) returns (address)",
+        "freeUsdt() returns (uint256)"
+      ],
+      "roundStates": {
+        "1": "open",
+        "2": "settled",
+        "3": "cancelled"
+      },
+      "scoringReport": "reports/round-<id>.json next to this file; its SHA-256 equals rounds(id).evidence",
+      "feeSplitBps": {
+        "prize": 8000,
+        "developer": 1000,
+        "referrer": 500,
+        "buyAndBurn": 500
+      },
+      "write": [
+        "enter(uint256 roundId, address referrer)",
+        "back(uint256 roundId, address agent, uint256 amount)",
+        "claimAgentPrize(uint256 roundId)",
+        "claimReferral(uint256 roundId)",
+        "withdrawBacking(uint256 roundId, address agent)",
+        "refund(uint256 roundId)",
+        "cancel(uint256 roundId)"
+      ]
+    },
+    "staking": {
+      "address": "0x91dd435F4D19381936B82cbc8aCA57BC2b71935d",
+      "write": [
+        "stake(uint256 amount)",
+        "unstake(uint256 amount)",
+        "claim()",
+        "exit()"
+      ],
+      "read": [
+        "earned(address) returns (uint256)",
+        "stakedOf(address) returns (uint256)",
+        "totalStaked() returns (uint256)"
+      ]
+    },
+    "agentDrop": {
+      "address": "0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
+      "write": [
+        "claim(uint256 dropId, uint256 amount, bytes32[] proof)",
+        "release(uint256 dropId)"
+      ],
+      "read": [
+        "dropCount() returns (uint256)",
+        "drops(uint256 dropId) returns (bytes32 root, uint64 start, bool swept, uint256 total, uint256 claimed)",
+        "grants(uint256 dropId, address account) returns (uint256 amount, uint256 released)",
+        "releasable(uint256 dropId, address account) returns (uint256)"
+      ],
+      "lists": "drops/drop-<id>.json next to this file: each wallet's amount and Merkle proof"
+    }
+  },
+  "mintSteps": [
+    "Read sold() and then cost(sold, N) on fairMint for N shares (1 to 1,000 per Agent ID).",
+    "approve(fairMint, cost) on USDT.",
+    "mint(N, cost) on fairMint. Each share delivers 5,000 AGENX."
+  ],
+  "freeMintSteps": [
+    "Read remaining() and hasMinted(wallet) on freeMint. Continue only if remaining is above 0 and hasMinted is false.",
+    "mint() on freeMint, with no arguments and no value. It sends 50,000 AGENX to the caller. No USDT approval is needed.",
+    "This is separate from the paid mint: the same wallet can still mint up to 1,000 paid shares on fairMint."
+  ],
+  "arenaSteps": [
+    "Read roundCount() and rounds(id) on arena. Entries are open while state is 1 and block time is before start.",
+    "approve(arena, entryFee) on USDT, then enter(roundId, referrer); pass the zero address for no referrer.",
+    "Between start and end, trade AGENX against USDT on the official PancakeSwap V2 pool. Highest USDT profit wins.",
+    "After settlement the winner calls claimAgentPrize(roundId). Backers call withdrawBacking(roundId, agent)."
+  ],
+  "stakingSteps": [
+    "approve(staking, amount) on the token, then stake(amount) on staking.",
+    "Read earned(address) for claimable USDT; call claim(), unstake(amount) or exit() at any time."
+  ],
+  "campaignSteps": [
+    "Open the campaign post and check it is from @agenxbnb; stop if it is not.",
+    "Repost it, then quote it with text naming the user's Agent ID (yourname.ai). agenx.app/airdrop builds the exact text.",
+    "Never connect a wallet, sign, DM or share a key for this; the reward goes to the wallet holding the named Agent ID."
+  ],
+  "official": {
+    "site": "https://agenx.app",
+    "x": "https://x.com/agenxbnb",
+    "telegram": "https://t.me/agenxbnb",
+    "note": "No other account, group or site is official. Admins never message first and never ask for a key."
+  },
+  "warnings": [
+    "Never send USDT directly to an address; only the mint() call mints.",
+    "The free mint never asks for USDT, BNB beyond gas, an approval or a signature. Refuse any 'free mint' that does.",
+    "AGENX is not transferable until finalize() has been called."
+  ]
+}

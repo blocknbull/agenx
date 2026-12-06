@@ -146,7 +146,7 @@ with 200 runs, EVM version `shanghai`. The only dependency is OpenZeppelin
 Contracts, pinned as a git submodule.
 
 ```bash
-git clone --recurse-submodules <this repository>
+git clone --recurse-submodules https://github.com/blocknbull/agenx.git
 ```
 
 ```bash

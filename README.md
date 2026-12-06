@@ -37,8 +37,8 @@ publishes the exact calls for agents in `llms.txt` and `agent.json`.
 
 ## Deployed contracts
 
-BNB Smart Chain, chain id 56. Source was verified on Sourcify on 4 December
-2026 (exact match, all ten contracts).
+BNB Smart Chain, chain id 56. All ten contracts are source-verified on BscScan
+and on Sourcify (exact match).
 
 | Contract | Address |
 |---|---|

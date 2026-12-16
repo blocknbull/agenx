@@ -11,7 +11,7 @@ set -euo pipefail
 DEST="${1:?usage: site/publish.sh <site repo clone> [domain]}"
 DOMAIN="${2:-}"
 SRC="$(cd "$(dirname "$0")" && pwd)"
-FILES=(index.html arena.html stake.html airdrop.html binance-ai-agent-id.html binance-ai-agent-id-zh.html prompts.html prompts-zh.html sitemap.xml robots.txt googlec79ada4855b04849.html 001f830c8a010e6ff050016341fb7981.txt styles.css common.js motion.js app.js arena.js stake.js airdrop.js campaign.js config.js llms.txt agent.json
+FILES=(index.html season2.html season2.js arena.html stake.html airdrop.html binance-ai-agent-id.html binance-ai-agent-id-zh.html prompts.html prompts-zh.html mint-bonus.html mint-bonus-zh.html sitemap.xml robots.txt googlec79ada4855b04849.html 001f830c8a010e6ff050016341fb7981.txt styles.css common.js motion.js app.js arena.js stake.js airdrop.js campaign.js config.js llms.txt agent.json
        favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png maskable-512.png site.webmanifest og.png)
 
 [ -d "$DEST/.git" ] || { echo "not a git checkout: $DEST" >&2; exit 1; }

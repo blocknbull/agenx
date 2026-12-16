@@ -92,7 +92,8 @@ Where the raise goes is fixed by constants in `FairMint`:
 `ArenaToken`, `Arena`, `FeeRouter` and `AgentDrop` are owned by the `Timelock`.
 Every owner action must be queued on-chain and can only run 48 hours later, so
 any change is public two days before it can happen. The delay is a constant.
-The Timelock's admin is a multisig, `0xf563b35f757ba7B2465eE0eC608293CC2E100E46`.
+The Timelock's admin is a single wallet, `0xf563b35f757ba7B2465eE0eC608293CC2E100E46`.
+It is not a multisig.
 `FairMint`, `FreeMint`, `Staking`, `AgentIdGate` and `TeamVesting` have no owner.
 
 | Contract | What the owner can do | What it cannot do |
@@ -124,6 +125,8 @@ None of these roles can move user funds.
 ## Known limits
 
 - The audit was private. No report is published.
+- The Timelock's admin is one wallet, not a multisig. Whoever holds its key can
+  queue any owner action; the 48-hour delay is the only check on it.
 - `FreeMint` was added on 3 December 2026 and the mint constants (supply, share
   count, share price, tokens per share, cap per Agent ID) were changed on
   4 December 2026, both after the private audit of 30 November. The paid mint's
